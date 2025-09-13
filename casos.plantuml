@@ -1,0 +1,42 @@
+@startuml casosusocoffeeshop
+left to right direction
+actor "Estudiante" as est
+actor "Administrador" as admin
+actor "Mestro" as maes
+
+
+
+rectangle "Sistemas de reserva de salones Universidad"{
+    usecase "Inicar Sesion" as UC1
+    usecase "Visualizar disponibilidad" as UC2
+    usecase "Reservar salon" as UC3
+    usecase "Notificacion conflicto" as UC4
+    usecase "Notificacion cancelacion" as UC5
+    usecase "Visualizar calendario academico" as UC6
+    
+}
+
+est --> UC1
+est --> UC2
+est <-- UC5
+est --> UC6
+maes --> UC1
+maes --> UC2
+maes --> UC3
+maes <-- UC4
+maes <-- UC5
+maes --> UC6
+
+UC1 <-- admin
+UC2 <-- admin
+UC3 <-- admin
+UC4 --> admin
+UC5 --> admin
+UC6 <-- admin
+
+
+
+
+
+
+@enduml

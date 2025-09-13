@@ -1,0 +1,85 @@
+@startuml clasescoffeeshop
+class Usuario {
+    - id: int
+    - nombre: String
+    - correoInstitucional: String
+    - rol: String
+    + iniciarSesion(): boolean
+}
+
+class Estudiantes {
+    + visualizarDisponibilidad(salon: Salon, fecha: Fecha, horaFin: HoraFin, horaInicio: HoraInicio): void
+}
+
+class Administrador{
+    + cancelarReserva(reserva, Reserva): Reserva
+    + reservarSalon(salon: Salon, fecha: Fecha, horaFin: HoraFin, horaInicio: HoraInicio): Reserva
+    + visualizarDisponibilidad(salon: Salon, fecha: Fecha, horaFin: HoraFin, horaInicio: HoraInicio): void
+}
+
+class Maestro{
+    + cancelarReserva(reserva, Reserva): Reserva
+    + reservarSalon(salon: Salon, fecha: Fecha, horaFin: HoraFin, horaInicio: HoraInicio): Reserva
+    + visualizarDisponibilidad(salon: Salon, fecha: Fecha, horaFin: HoraFin, horaInicio: HoraInicio): void
+}
+
+class CalendarioAcademico{
+    - id:int
+    - fecha: Date
+    - evento: Sting
+    - listaReservas: list<reserva>
+    + mostrar(): void
+}
+
+class Reserva{
+    - id: int
+    - fecha: Date
+    - horaInicio: int
+    - horaFin: int
+    - usuario: String
+    - estado: String
+    - salon: String
+    + confirmarReserva(): double}
+    + cancelarReserva(): double}
+
+class Salon{
+    - id:int
+    - nombre: String
+    - estado: String
+    - estudiantesSoportados: int
+    + confirmarDisponibilidad(): void
+}
+
+class Notificacion{
+    - id: int
+    - mensaje: String
+    - fechaEnvio: Date
+    + enviar(usuario: Usuario): void
+}
+
+
+class SistemaReservas{
+    - id: int
+    - usuarios: List<usuario>
+    - reservas: List<reserva>
+    - notificaciones: List<notificaciones>
+    - salones: List<salones>
+    + cancelarReserva(reserva, Reserva): Reserva
+    + reservarSalon(salon: Salon, fecha: Fecha, horaFin: HoraFin, horaInicio: HoraInicio): Reserva
+    + visualizarDisponibilidad(salon: Salon, fecha: Fecha, horaFin: HoraFin, horaInicio: HoraInicio): void
+
+}
+
+Usuario <|-- Estudiantes
+Usuario <|-- Administrador
+Usuario <|-- Maestro
+SistemaReservas "1" *-- "0..*" Usuario
+SistemaReservas "1" *-- "0..*" Reserva
+SistemaReservas "1" *-- "0..*" Salon
+SistemaReservas "1" *-- "0..*" Notificacion
+Usuario "1" <-- "0..*" Notificacion : envía a >
+Usuario "1" <-- "0..*" Reserva : realiza >
+Reserva "0..*" -- "1" Salon
+CalendarioAcademico "1" o-- "0..*" Reserva
+
+@enduml
